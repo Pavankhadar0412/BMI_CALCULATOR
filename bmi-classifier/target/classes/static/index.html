@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI & Cardiometabolic Risk Classifier</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 24px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+        }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+        button:active {
+            transform: translateY(0);
+        }
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 10px;
+            display: none;
+        }
+        .result.success {
+            background: #d4edda;
+            border: 2px solid #c3e6cb;
+        }
+        .result.warning {
+            background: #fff3cd;
+            border: 2px solid #ffeaa7;
+        }
+        .result.danger {
+            background: #f8d7da;
+            border: 2px solid #f5c6cb;
+        }
+        .result h2 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+        .result p {
+            margin-bottom: 10px;
+            color: #555;
+        }
+        .result .bmi-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #667eea;
+        }
+        .result .category {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        .disclaimer {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            font-size: 12px;
+            color: #666;
+            font-style: italic;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>BMI & Cardiometabolic Risk Classifier</h1>
+        <form id="bmiForm">
+            <div class="form-group">
+                <label for="heightCm">Height (cm)</label>
+                <input type="number" id="heightCm" name="heightCm" required min="1" step="0.1" placeholder="e.g., 170">
+            </div>
+            <div class="form-group">
+                <label for="weightKg">Weight (kg)</label>
+                <input type="number" id="weightKg" name="weightKg" required min="1" step="0.1" placeholder="e.g., 70">
+            </div>
+            <div class="form-group">
+                <label for="waistCm">Waist Circumference (cm)</label>
+                <input type="number" id="waistCm" name="waistCm" required min="1" step="0.1" placeholder="e.g., 85">
+            </div>
+            <div class="form-group">
+                <label for="population">Population Type</label>
+                <select id="population" name="population" required>
+                    <option value="GENERAL">General Population</option>
+                    <option value="ASIAN">Asian Population</option>
+                </select>
+            </div>
+            <button type="submit">Calculate BMI</button>
+        </form>
+        
+        <div id="error" class="error"></div>
+        
+        <div id="result" class="result">
+            <h2>Your Results</h2>
+            <p>BMI: <span class="bmi-value" id="bmiValue"></span></p>
+            <p class="category">Category: <span id="bmiCategory"></span></p>
+            <p id="riskStatus"></p>
+            <p><strong>Recommendation:</strong> <span id="recommendation"></span></p>
+            <div class="disclaimer">
+                <strong>Disclaimer:</strong> <span id="disclaimer"></span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('bmiForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const heightCm = parseFloat(document.getElementById('heightCm').value);
+            const weightKg = parseFloat(document.getElementById('weightKg').value);
+            const waistCm = parseFloat(document.getElementById('waistCm').value);
+            const population = document.getElementById('population').value;
+            
+            const data = {
+                heightCm: heightCm,
+                weightKg: weightKg,
+                waistCm: waistCm,
+                population: population
+            };
+            
+            const errorDiv = document.getElementById('error');
+            const resultDiv = document.getElementById('result');
+            
+            errorDiv.style.display = 'none';
+            resultDiv.style.display = 'none';
+            
+            try {
+                const response = await fetch('http://localhost:8082/api/bmi/calculate', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                if (!response.ok) {
+                    throw new Error('Failed to calculate BMI');
+                }
+                
+                const result = await response.json();
+                
+                document.getElementById('bmiValue').textContent = result.bmi.toFixed(1);
+                document.getElementById('bmiCategory').textContent = result.bmiCategory;
+                document.getElementById('riskStatus').innerHTML = result.elevatedRisk 
+                    ? '<strong style="color: #dc3545;">⚠️ Elevated Metabolic Risk Detected</strong>'
+                    : '<strong style="color: #28a745;">✅ No Elevated Risk</strong>';
+                document.getElementById('recommendation').textContent = result.recommendation;
+                document.getElementById('disclaimer').textContent = result.disclaimer;
+                
+                resultDiv.className = 'result';
+                if (result.elevatedRisk) {
+                    resultDiv.classList.add('danger');
+                } else if (result.bmiCategory === 'Obese' || result.bmiCategory === 'Overweight') {
+                    resultDiv.classList.add('warning');
+                } else {
+                    resultDiv.classList.add('success');
+                }
+                
+                resultDiv.style.display = 'block';
+                
+            } catch (error) {
+                errorDiv.textContent = 'Error: ' + error.message;
+                errorDiv.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>

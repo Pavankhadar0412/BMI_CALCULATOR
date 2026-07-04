@@ -1,0 +1,2 @@
+spring.application.name=bmi-classifier
+server.port=8082

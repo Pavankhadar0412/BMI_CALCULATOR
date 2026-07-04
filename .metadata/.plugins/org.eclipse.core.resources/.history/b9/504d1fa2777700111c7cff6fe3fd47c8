@@ -1,0 +1,43 @@
+package com.clinic.bmi.controller;
+
+import com.clinic.bmi.dto.BmiRequestDTO;
+import com.clinic.bmi.dto.BmiResponseDTO;
+import com.clinic.bmi.service.BmiService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+/**
+ * REST controller exposing the BMI calculation endpoint.
+ * Depends only on the BmiService interface — Spring's IoC container
+ * injects the concrete BmiServiceImpl bean at startup (constructor injection).
+ */
+@RestController
+@RequestMapping("/api/bmi")
+@CrossOrigin(origins = "*") // allows the local HTML frontend (or any origin) to call this API
+// once hosted, replace "*" with "https://bmi.klef.me" for tighter security
+public class BmiController {
+
+    private final BmiService bmiService;
+
+    @Autowired
+    public BmiController(BmiService bmiService) {
+        this.bmiService = bmiService;
+    }
+
+    @PostMapping("/calculate")
+    public ResponseEntity<?> calculate(@RequestBody BmiRequestDTO request) {
+        try {
+            BmiResponseDTO response = bmiService.calculateBmi(request);
+            return ResponseEntity.ok(response);
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+        }
+    }
+
+    @GetMapping("/health")
+    public ResponseEntity<String> health() {
+        return ResponseEntity.ok("BMI Classifier service is running.");
+    }
+}

@@ -1,0 +1,13 @@
+C:\Users\Nagar\Downloads\bmi-classifier (1)\bmi-classifier\src\main\java\com\clinic\bmi\dto\BmiResponseDTO.java
+C:\Users\Nagar\Downloads\bmi-classifier (1)\bmi-classifier\src\main\java\com\clinic\bmi\classifier\AsianClassifier.java
+C:\Users\Nagar\Downloads\bmi-classifier (1)\bmi-classifier\src\main\java\com\clinic\bmi\service\BmiService.java
+C:\Users\Nagar\Downloads\bmi-classifier (1)\bmi-classifier\src\main\java\com\clinic\bmi\BmiApplication.java
+C:\Users\Nagar\Downloads\bmi-classifier (1)\bmi-classifier\src\main\java\com\clinic\bmi\constants\ThresholdConstants.java
+C:\Users\Nagar\Downloads\bmi-classifier (1)\bmi-classifier\src\main\java\com\clinic\bmi\controller\HomeController.java
+C:\Users\Nagar\Downloads\bmi-classifier (1)\bmi-classifier\src\main\java\com\clinic\bmi\repository\BmiRecordRepository.java
+C:\Users\Nagar\Downloads\bmi-classifier (1)\bmi-classifier\src\main\java\com\clinic\bmi\classifier\GeneralClassifier.java
+C:\Users\Nagar\Downloads\bmi-classifier (1)\bmi-classifier\src\main\java\com\clinic\bmi\controller\BmiController.java
+C:\Users\Nagar\Downloads\bmi-classifier (1)\bmi-classifier\src\main\java\com\clinic\bmi\dto\BmiRequestDTO.java
+C:\Users\Nagar\Downloads\bmi-classifier (1)\bmi-classifier\src\main\java\com\clinic\bmi\service\BmiServiceImpl.java
+C:\Users\Nagar\Downloads\bmi-classifier (1)\bmi-classifier\src\main\java\com\clinic\bmi\entity\BmiRecord.java
+C:\Users\Nagar\Downloads\bmi-classifier (1)\bmi-classifier\src\main\java\com\clinic\bmi\classifier\AbstractRiskClassifier.java

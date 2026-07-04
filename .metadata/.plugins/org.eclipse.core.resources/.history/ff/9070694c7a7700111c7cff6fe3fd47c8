@@ -1,0 +1,48 @@
+package com.clinic.bmi.dto;
+
+/**
+ * Data Transfer Object for the incoming request from the client (Postman/HTML form).
+ * All fields use simple getter/setter style so Spring can (de)serialize JSON automatically.
+ */
+public class BmiRequestDTO {
+
+    private double heightCm;
+    private double weightKg;
+    private double waistCm;
+    private String population; // expected values: "GENERAL" or "ASIAN"
+
+    public BmiRequestDTO() {
+    }
+
+    public double getHeightCm() {
+        return heightCm;
+    }
+
+    public void setHeightCm(double heightCm) {
+        this.heightCm = heightCm;
+    }
+
+    public double getWeightKg() {
+        return weightKg;
+    }
+
+    public void setWeightKg(double weightKg) {
+        this.weightKg = weightKg;
+    }
+
+    public double getWaistCm() {
+        return waistCm;
+    }
+
+    public void setWaistCm(double waistCm) {
+        this.waistCm = waistCm;
+    }
+
+    public String getPopulation() {
+        return population;
+    }
+
+    public void setPopulation(String population) {
+        this.population = population;
+    }
+}

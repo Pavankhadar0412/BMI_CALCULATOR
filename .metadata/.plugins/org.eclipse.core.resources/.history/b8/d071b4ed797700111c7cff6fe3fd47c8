@@ -1,0 +1,41 @@
+package com.clinic.bmi.controller;
+
+import com.clinic.bmi.dto.BmiRequestDTO;
+import com.clinic.bmi.dto.BmiResponseDTO;
+import com.clinic.bmi.service.BmiService;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/bmi")
+@CrossOrigin(origins = "*")
+public class BmiController {
+
+    private final BmiService bmiService;
+
+    public BmiController(BmiService bmiService) {
+        this.bmiService = bmiService;
+    }
+
+    @GetMapping
+    public String home() {
+        return "BMI & Cardiometabolic Risk Classifier Backend is Running!";
+    }
+
+    @GetMapping("/health")
+    public ResponseEntity<String> health() {
+        return ResponseEntity.ok("BMI Classifier service is running.");
+    }
+
+    @PostMapping("/calculate")
+    public ResponseEntity<?> calculate(@RequestBody BmiRequestDTO request) {
+        try {
+            BmiResponseDTO response = bmiService.calculateBmi(request);
+            return ResponseEntity.ok(response);
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                    .body(e.getMessage());
+        }
+    }
+}

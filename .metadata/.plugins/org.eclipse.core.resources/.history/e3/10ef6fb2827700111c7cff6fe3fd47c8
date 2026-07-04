@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BMI & Cardiometabolic Risk Classifier</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="card">
+  <h1>BMI &amp; Risk Classifier</h1>
+  <p class="subtitle">Enter patient details to calculate BMI and risk category.</p>
+
+  <form id="bmiForm">
+    <label for="heightCm">Height (cm)</label>
+    <input type="number" id="heightCm" step="0.1" placeholder="e.g. 170" required>
+
+    <label for="weightKg">Weight (kg)</label>
+    <input type="number" id="weightKg" step="0.1" placeholder="e.g. 65" required>
+
+    <label for="waistCm">Waist (cm)</label>
+    <input type="number" id="waistCm" step="0.1" placeholder="e.g. 85" required>
+
+    <label for="population">Population</label>
+    <select id="population">
+      <option value="GENERAL">General</option>
+      <option value="ASIAN">Asian</option>
+    </select>
+
+    <button type="submit">Calculate</button>
+  </form>
+
+  <p id="errorBox" class="error hidden"></p>
+
+  <div id="resultBox" class="result hidden">
+    <h2>Result</h2>
+    <p><strong>BMI:</strong> <span id="resBmi"></span></p>
+    <p><strong>Category:</strong> <span id="resCategory" class="badge"></span></p>
+    <p><strong>Elevated Risk:</strong> <span id="resRisk"></span></p>
+    <p><strong>Recommendation:</strong> <span id="resRecommendation"></span></p>
+    <p class="disclaimer" id="resDisclaimer"></p>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
